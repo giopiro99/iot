@@ -22,6 +22,16 @@ Le parti usano lo stesso indirizzo IP, quindi va avviata una sola parte alla vol
 
 `p1` legge il token del cluster (`K3S_CLUSTER_TOKEN`) da un file `.env`; il bonus legge da `bonus/scripts/.env` le credenziali dei servizi. Le chiavi SSH di `p1` non sono nel repository: le genera la prima macchina che parte.
 
+I file con token e password non sono nel repository. Per provare il progetto, copia gli esempi e cambia i valori:
+
+```bash
+cp p1/.env.example p1/.env
+cp bonus/scripts/.env.example bonus/scripts/.env
+cp bonus/confs/s3-connection.example.yaml bonus/confs/s3-connection.yaml
+```
+
+Le chiavi di MinIO devono essere uguali in `bonus/scripts/.env` e in `s3-connection.yaml`.
+
 ## Parte 1: cluster a due nodi
 
 - `gpirozziS` (192.168.56.110) è il server K3s, `gpirozziSW` (192.168.56.111) è l'agent.

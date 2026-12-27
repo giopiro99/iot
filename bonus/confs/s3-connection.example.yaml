@@ -1,6 +1,6 @@
 provider: AWS
-aws_access_key: admin
-aws_secret_access_key: SuperSegretaRoot!
+aws_access_key: change_me_minio
+aws_secret_access_key: change_me_minio_secret
 region: us-east-1
 endpoint: my-minio.gitlab.svc.cluster.local
 path_style: true

@@ -2,3 +2,6 @@
 p3/Vagrantfile
 2026*
 p1/confs/id_rsa*
+.env
+bonus/confs/minio-values.yaml
+bonus/confs/s3-connection.yaml
