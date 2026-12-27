@@ -7,7 +7,7 @@ Cluster Kubernetes leggeri creati da zero con Vagrant, K3s e K3d, fino a un depl
 | `p1` | cluster K3s con due macchine, server e agent | Vagrant, K3s |
 | `p2` | tre applicazioni su un nodo, instradate per nome host | K3s, Ingress |
 | `p3` | deploy continuo da un repository Git | K3d, Argo CD |
-| `bonus` | GitLab installato nel cluster | Helm, GitLab, PostgreSQL, Redis, MinIO |
+| `bonus` | GitLab nel cluster (non completato) | Helm, GitLab, PostgreSQL, Redis, MinIO |
 
 ## Requisiti
 
@@ -58,11 +58,13 @@ Per aggiornare l'applicazione basta un commit: nessun `kubectl apply` manuale.
 vagrant ssh gpirozziS3 -c "kubectl get applications -n argocd && kubectl get pods -n dev"
 ```
 
-## Bonus: GitLab nel cluster
+## Bonus: GitLab nel cluster (non completato)
 
-GitLab è installato con Helm nel namespace `gitlab`. PostgreSQL, Redis e MinIO (object storage) sono installati a parte e collegati tramite Secret, invece di usare quelli inclusi nel chart.
+L'obiettivo era usare un GitLab locale al posto di GitHub come sorgente di Argo CD. La configurazione è scritta, ma il bonus non è stato portato a termine: la macchina virtuale richiede 7 GB di RAM e 3 CPU, troppi per il computer usato. Argo CD punta ancora al repository su GitHub.
 
-La macchina virtuale richiede 7 GB di RAM e 3 CPU. L'interfaccia si raggiunge con:
+Gli script installano GitLab con Helm nel namespace `gitlab`. PostgreSQL, Redis e MinIO (object storage) sono installati a parte e collegati tramite Secret, invece di usare quelli inclusi nel chart.
+
+Una volta avviato GitLab, l'interfaccia si raggiunge con:
 
 ```bash
 kubectl port-forward --address 0.0.0.0 svc/gitlab-webservice-default -n gitlab 8080:8181
